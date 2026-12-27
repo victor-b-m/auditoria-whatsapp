@@ -1,9 +1,9 @@
 account,whatsapp_links,whatsapp_distinct,whatsapp_repeated,chat_widgets,site_platform,observation,source,fetched_at
 Grupo Saga,96,48,14,,DealerSpace,"48 números de WhatsApp distintos, 14 se repiten en más de un lugar; sin chat central detectado",https://www.gruposaga.com.br/lojas,2026-12-27T21:47:12+00:00
-Grupo Parvi,0,0,0,,Autoforce,"La página menciona WhatsApp pero no muestra el número, que sale después de un clic o de un formulario; sin chat central detectado",https://www.parvi.com.br/empresas,2026-12-27T21:47:12+00:00
+Grupo Parvi,0,0,0,,Autoforce,"La página menciona WhatsApp, pero el número no está en el HTML; sin chat central detectado",https://www.parvi.com.br/empresas,2026-12-27T21:47:12+00:00
 Grupo Viamar,1,1,0,,Autoforce,Un solo número de WhatsApp para todo el sitio; sin chat central detectado,https://www.grupoviamar.com.br/unidades,2026-12-27T21:47:12+00:00
-Automob,,,,,,"No se pudo leer, el sitio respondió 520",,2026-12-27T21:47:12+00:00
+Automob,,,,,,"No se pudo leer, el sitio respondió 520",https://automob.com.br/empresas-do-grupo/lojas/,2026-12-27T21:47:12+00:00
 Grupo Lider,0,0,0,,DealerSpace,Sin links de WhatsApp en la página; sin chat central detectado,https://grupolider.com.br/concessionarias,2026-12-27T21:47:12+00:00
 Grupo Primavia,2,2,0,,DealerSpace,2 números de WhatsApp distintos; sin chat central detectado,https://www.grupoprimavia.com.br/concessionarias,2026-12-27T21:47:12+00:00
-Grupo Carbel,,,,,,"No se pudo leer, el sitio respondió 403",,2026-12-27T21:47:12+00:00
+Grupo Carbel,,,,,,"No se pudo leer, el sitio respondió 403",https://grupocarbel.com.br/,2026-12-27T21:47:12+00:00
 Grupo Jorlan,0,0,0,,,Sin links de WhatsApp en la página; sin chat central detectado,https://www.grupojorlan.com.br/,2026-12-27T21:47:12+00:00

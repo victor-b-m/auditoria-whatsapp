@@ -131,7 +131,7 @@ def title(html: str) -> str:
 def describe(r: dict) -> str:
     """Hecho en una línea, en español, para el campo whatsapp_structure de Attio."""
     if r["whatsapp_distinct"] == 0 and r.get("whatsapp_mentions"):
-        base = "La página menciona WhatsApp pero no muestra el número, que sale después de un clic o de un formulario"
+        base = "La página menciona WhatsApp, pero el número no está en el HTML"
     elif r["whatsapp_distinct"] == 0:
         base = "Sin links de WhatsApp en la página"
     elif r["whatsapp_distinct"] == 1:
@@ -247,7 +247,7 @@ def write_summary(results: list[dict], out: Path) -> None:
                     "site_platform", "observation", "source", "fetched_at"])
         for rec in results:
             r = rec["result"] or {}
-            src = rec["sources"][0]["url"] if rec["sources"] else ""
+            src = (rec["sources"] or rec.get("failed") or [{"url": ""}])[0]["url"]
             w.writerow([rec["account"], r.get("whatsapp_links", ""), r.get("whatsapp_distinct", ""),
                         r.get("whatsapp_repeated", ""), "; ".join(r.get("chat_widgets", [])),
                         "; ".join(r.get("site_platform", [])), rec["observation"], src, rec["fetched_at"]])

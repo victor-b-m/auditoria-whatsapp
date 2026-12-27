@@ -22,5 +22,5 @@
       "Autoforce"
     ]
   },
-  "observation": "La página menciona WhatsApp pero no muestra el número, que sale después de un clic o de un formulario; sin chat central detectado"
+  "observation": "La página menciona WhatsApp, pero el número no está en el HTML; sin chat central detectado"
 }
