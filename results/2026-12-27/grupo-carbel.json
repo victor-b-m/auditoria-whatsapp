@@ -1,9 +1,11 @@
 {
   "account": "Grupo Carbel",
-  "fetched_at": "2026-12-27T21:41:38+00:00",
+  "fetched_at": "2026-12-27T21:44:44+00:00",
   "sources": [
     {
       "url": "https://grupocarbel.com.br/",
+      "title": "403 Forbidden",
+      "html_bytes": 117,
       "sha256": "82d3edd2b884067e419a2caab78b38d42a8785821b77aa10064a0044d23d3f0a"
     }
   ],
@@ -13,6 +15,7 @@
     "whatsapp_repeated": 0,
     "whatsapp_top": [],
     "landlines_distinct": 0,
+    "whatsapp_mentions": 0,
     "chat_widgets": [],
     "site_platform": []
   },

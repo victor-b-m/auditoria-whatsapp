@@ -1,9 +1,11 @@
 {
   "account": "Grupo Parvi",
-  "fetched_at": "2026-12-27T21:41:38+00:00",
+  "fetched_at": "2026-12-27T21:44:44+00:00",
   "sources": [
     {
       "url": "https://www.parvi.com.br/empresas",
+      "title": "Grupo Parvi",
+      "html_bytes": 86500,
       "sha256": "e835d2278e361086617313fe43d2689af9a393d909d6b69481f50ec3ef957954"
     }
   ],
@@ -13,10 +15,11 @@
     "whatsapp_repeated": 0,
     "whatsapp_top": [],
     "landlines_distinct": 0,
-    "chat_widgets": [
-      "Mobi / Autoforce"
-    ],
-    "site_platform": []
+    "whatsapp_mentions": 7,
+    "chat_widgets": [],
+    "site_platform": [
+      "Autoforce"
+    ]
   },
-  "observation": "Sin links de WhatsApp en la página; chat Mobi / Autoforce"
+  "observation": "La página menciona WhatsApp pero no muestra el número, que sale después de un clic o de un formulario; sin chat central detectado"
 }

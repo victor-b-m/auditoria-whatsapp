@@ -1,10 +1,12 @@
 {
   "account": "Grupo Lider",
-  "fetched_at": "2026-12-27T21:41:38+00:00",
+  "fetched_at": "2026-12-27T21:44:44+00:00",
   "sources": [
     {
       "url": "https://grupolider.com.br/concessionarias",
-      "sha256": "76780f0e46683f251fc18c5decf29086e94d883abb246527146ed030e2eedf20"
+      "title": "Concessionárias — Marcas e Unidades do Grupo Lider",
+      "html_bytes": 137643,
+      "sha256": "a133c330319a3948508c9dc0a3fb3874abd141561263c0202462a06bfd586924"
     }
   ],
   "result": {
@@ -13,6 +15,7 @@
     "whatsapp_repeated": 0,
     "whatsapp_top": [],
     "landlines_distinct": 1,
+    "whatsapp_mentions": 0,
     "chat_widgets": [],
     "site_platform": [
       "DealerSpace"

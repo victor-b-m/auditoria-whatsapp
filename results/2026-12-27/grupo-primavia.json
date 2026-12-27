@@ -1,10 +1,12 @@
 {
   "account": "Grupo Primavia",
-  "fetched_at": "2026-12-27T21:41:38+00:00",
+  "fetched_at": "2026-12-27T21:44:44+00:00",
   "sources": [
     {
       "url": "https://www.grupoprimavia.com.br/concessionarias",
-      "sha256": "4a727bf61b1c7dc67e98e586e6a37bf1189b5264dfefe5a63c36016d66f81b24"
+      "title": "Concessionárias | Grupo Primavia",
+      "html_bytes": 207033,
+      "sha256": "ca118d87c3d38b71c5dde71b4d33a3326b63c80ce5cea8448b9e9663b4cce1a7"
     }
   ],
   "result": {
@@ -22,6 +24,7 @@
       }
     ],
     "landlines_distinct": 1,
+    "whatsapp_mentions": 99,
     "chat_widgets": [],
     "site_platform": [
       "DealerSpace"
