@@ -170,6 +170,7 @@ def render(urls: list[str], browser) -> list[tuple[str, str]]:
         "(KHTML, like Gecko) Chrome/131.0 Safari/537.36"))
     page = ctx.new_page()
     seen = set()
+    failed = []
     queue = list(urls)
     while queue and len(pages) < 4:
         url = queue.pop(0)
@@ -180,7 +181,11 @@ def render(urls: list[str], browser) -> list[tuple[str, str]]:
             print(f"  robots.txt no permite leer {url}, la salto", file=sys.stderr)
             continue
         try:
-            page.goto(url, wait_until="domcontentloaded", timeout=45000)
+            resp = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+            if resp is not None and resp.status >= 400:
+                failed.append({"url": url, "status": resp.status})
+                print(f"  {url} respondió {resp.status}", file=sys.stderr)
+                continue
             page.wait_for_timeout(2500)
             for _ in range(6):
                 page.mouse.wheel(0, 4000)
@@ -197,7 +202,7 @@ def render(urls: list[str], browser) -> list[tuple[str, str]]:
                 if urlparse(full).netloc == host and STORE_LINK.search(urlparse(full).path):
                     queue.append(full)
     ctx.close()
-    return pages
+    return pages, failed
 
 
 def run(accounts: Path, out_root: Path) -> list[dict]:
@@ -213,15 +218,17 @@ def run(accounts: Path, out_root: Path) -> list[dict]:
         browser = p.chromium.launch(executable_path=exe) if exe else p.chromium.launch()
         for row in rows:
             print(f"- {row['account']}")
-            pages = render([row["url"]], browser)
+            pages, failed = render([row["url"]], browser)
             r = summarize([scan(h) for _, h in pages]) if pages else None
             rec = {
                 "account": row["account"],
                 "fetched_at": stamp.isoformat(timespec="seconds"),
                 "sources": [{"url": u, "title": title(h), "html_bytes": len(h.encode()),
                              "sha256": hashlib.sha256(h.encode()).hexdigest()} for u, h in pages],
+                "failed": failed,
                 "result": r,
-                "observation": describe(r) if r else "No se pudo leer el sitio",
+                "observation": describe(r) if r else (
+                    f"No se pudo leer, el sitio respondió {failed[0]['status']}" if failed else "No se pudo leer el sitio"),
             }
             slug = re.sub(r"[^a-z0-9]+", "-", row["account"].lower()).strip("-")
             (out / f"{slug}.json").write_text(json.dumps(rec, ensure_ascii=False, indent=2), encoding="utf-8")
