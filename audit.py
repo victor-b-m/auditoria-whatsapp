@@ -44,10 +44,11 @@ WIDGETS = {
     "Intercom": ["widget.intercom.io"],
     "Tawk.to": ["embed.tawk.to"],
     "Syonet": ["syonet"],
-    "Mobi / Autoforce": ["autoforce", "mobiauto"],
 }
 PLATFORMS = {
     "DealerSpace": ["dealerspace"],
+    "Autoforce": ["autoforce"],
+    "Mobiauto": ["mobiauto"],
     "WordPress": ["wp-content"],
     "Webflow": ["webflow"],
     "Wix": ["wix.com", "wixstatic"],
@@ -91,6 +92,7 @@ def scan(html: str) -> dict:
         "landlines": {n for n in tel if not is_mobile(n)},
         "widgets": {k for k, sigs in WIDGETS.items() if any(s in lower for s in sigs)},
         "platform": {k for k, sigs in PLATFORMS.items() if any(s in lower for s in sigs)},
+        "mentions": len(re.findall(r"whats\s?app", re.sub(r"<script.*?</script>", "", lower, flags=re.S))),
     }
 
 
@@ -98,7 +100,9 @@ def summarize(scans: list[dict]) -> dict:
     """Junta las páginas de un mismo grupo y arma el resultado que se guarda."""
     wa = Counter()
     landlines, widgets, platform = set(), set(), set()
+    mentions = 0
     for sc in scans:
+        mentions += sc["mentions"]
         wa.update(sc["wa"])
         landlines |= sc["landlines"]
         widgets |= sc["widgets"]
@@ -109,6 +113,7 @@ def summarize(scans: list[dict]) -> dict:
         "whatsapp_repeated": sum(1 for c in wa.values() if c > 1),
         "whatsapp_top": [{"number": mask(n), "links": c} for n, c in wa.most_common(5)],
         "landlines_distinct": len(landlines),
+        "whatsapp_mentions": mentions,
         "chat_widgets": sorted(widgets),
         "site_platform": sorted(platform),
     }
@@ -118,9 +123,16 @@ def extract(html: str) -> dict:
     return summarize([scan(html)])
 
 
+def title(html: str) -> str:
+    m = re.search(r"<title[^>]*>(.*?)</title>", html, re.I | re.S)
+    return re.sub(r"\s+", " ", m.group(1)).strip()[:120] if m else ""
+
+
 def describe(r: dict) -> str:
     """Hecho en una línea, en español, para el campo whatsapp_structure de Attio."""
-    if r["whatsapp_distinct"] == 0:
+    if r["whatsapp_distinct"] == 0 and r.get("whatsapp_mentions"):
+        base = "La página menciona WhatsApp pero no muestra el número, que sale después de un clic o de un formulario"
+    elif r["whatsapp_distinct"] == 0:
         base = "Sin links de WhatsApp en la página"
     elif r["whatsapp_distinct"] == 1:
         base = "Un solo número de WhatsApp para todo el sitio"
@@ -206,7 +218,8 @@ def run(accounts: Path, out_root: Path) -> list[dict]:
             rec = {
                 "account": row["account"],
                 "fetched_at": stamp.isoformat(timespec="seconds"),
-                "sources": [{"url": u, "sha256": hashlib.sha256(h.encode()).hexdigest()} for u, h in pages],
+                "sources": [{"url": u, "title": title(h), "html_bytes": len(h.encode()),
+                             "sha256": hashlib.sha256(h.encode()).hexdigest()} for u, h in pages],
                 "result": r,
                 "observation": describe(r) if r else "No se pudo leer el sitio",
             }

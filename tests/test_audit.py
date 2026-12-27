@@ -36,3 +36,9 @@ def test_single_number_with_chat():
 def test_no_full_number_in_output():
     r = extract((FIX / "saga_like.html").read_text())
     assert "996272666" not in str(r)
+
+
+def test_mention_without_number():
+    r = extract("<html><body><button>Fale no WhatsApp</button></body></html>")
+    assert r["whatsapp_distinct"] == 0
+    assert describe(r).startswith("La página menciona WhatsApp")
