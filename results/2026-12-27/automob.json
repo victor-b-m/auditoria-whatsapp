@@ -1,0 +1,20 @@
+{
+  "account": "Automob",
+  "fetched_at": "2026-12-27T21:41:38+00:00",
+  "sources": [
+    {
+      "url": "https://automob.com.br/empresas-do-grupo/lojas/",
+      "sha256": "c010d7e5f28fdf2a77184caae5b66bc2404de296f6db1d228b9bc71f0a391b26"
+    }
+  ],
+  "result": {
+    "whatsapp_links": 0,
+    "whatsapp_distinct": 0,
+    "whatsapp_repeated": 0,
+    "whatsapp_top": [],
+    "landlines_distinct": 0,
+    "chat_widgets": [],
+    "site_platform": []
+  },
+  "observation": "Sin links de WhatsApp en la página; sin chat central detectado"
+}

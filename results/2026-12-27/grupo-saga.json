@@ -1,0 +1,43 @@
+{
+  "account": "Grupo Saga",
+  "fetched_at": "2026-12-27T21:41:38+00:00",
+  "sources": [
+    {
+      "url": "https://www.gruposaga.com.br/lojas",
+      "sha256": "d210b5a4614dc59112e3cc410961678b125cb2dd36e0332238b6b7c40d5c6ea7"
+    }
+  ],
+  "result": {
+    "whatsapp_links": 96,
+    "whatsapp_distinct": 48,
+    "whatsapp_repeated": 14,
+    "whatsapp_top": [
+      {
+        "number": "+55 62 ****-2666",
+        "links": 15
+      },
+      {
+        "number": "+55 61 ****-7179",
+        "links": 11
+      },
+      {
+        "number": "+55 34 ****-9594",
+        "links": 7
+      },
+      {
+        "number": "+55 65 ****-1046",
+        "links": 4
+      },
+      {
+        "number": "+55 61 ****-0145",
+        "links": 3
+      }
+    ],
+    "landlines_distinct": 83,
+    "chat_widgets": [],
+    "site_platform": [
+      "DealerSpace"
+    ]
+  },
+  "observation": "48 números de WhatsApp distintos, 14 se repiten en más de un lugar; sin chat central detectado"
+}

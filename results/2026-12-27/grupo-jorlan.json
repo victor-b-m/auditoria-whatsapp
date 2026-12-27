@@ -1,0 +1,24 @@
+{
+  "account": "Grupo Jorlan",
+  "fetched_at": "2026-12-27T21:41:38+00:00",
+  "sources": [
+    {
+      "url": "https://www.grupojorlan.com.br/",
+      "sha256": "e4332fd2d0a3ce97a3b076fdf91c6a87c968381db7f5eab6fcefc03ad267f1a7"
+    },
+    {
+      "url": "https://www.grupojorlan.com.br/nossas-unidades",
+      "sha256": "7e2dc18fd4bf81755ceaa8bb30e423f8703f5fbdf837b0f2b3668b5385f67dd1"
+    }
+  ],
+  "result": {
+    "whatsapp_links": 0,
+    "whatsapp_distinct": 0,
+    "whatsapp_repeated": 0,
+    "whatsapp_top": [],
+    "landlines_distinct": 0,
+    "chat_widgets": [],
+    "site_platform": []
+  },
+  "observation": "Sin links de WhatsApp en la página; sin chat central detectado"
+}

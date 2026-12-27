@@ -1,0 +1,27 @@
+{
+  "account": "Grupo Viamar",
+  "fetched_at": "2026-12-27T21:41:38+00:00",
+  "sources": [
+    {
+      "url": "https://www.grupoviamar.com.br/unidades",
+      "sha256": "70cfa8a0fa6a539671b1967aad1da0de003d3e50b15fbbbafa4f9be97be614c0"
+    }
+  ],
+  "result": {
+    "whatsapp_links": 2,
+    "whatsapp_distinct": 1,
+    "whatsapp_repeated": 1,
+    "whatsapp_top": [
+      {
+        "number": "+55 11 ****-0350",
+        "links": 2
+      }
+    ],
+    "landlines_distinct": 0,
+    "chat_widgets": [
+      "Mobi / Autoforce"
+    ],
+    "site_platform": []
+  },
+  "observation": "Un solo número de WhatsApp para todo el sitio; chat Mobi / Autoforce"
+}

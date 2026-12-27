@@ -1,0 +1,31 @@
+{
+  "account": "Grupo Primavia",
+  "fetched_at": "2026-12-27T21:41:38+00:00",
+  "sources": [
+    {
+      "url": "https://www.grupoprimavia.com.br/concessionarias",
+      "sha256": "4a727bf61b1c7dc67e98e586e6a37bf1189b5264dfefe5a63c36016d66f81b24"
+    }
+  ],
+  "result": {
+    "whatsapp_links": 2,
+    "whatsapp_distinct": 2,
+    "whatsapp_repeated": 0,
+    "whatsapp_top": [
+      {
+        "number": "+55 61 ****-6738",
+        "links": 1
+      },
+      {
+        "number": "+55 61 ****-5595",
+        "links": 1
+      }
+    ],
+    "landlines_distinct": 1,
+    "chat_widgets": [],
+    "site_platform": [
+      "DealerSpace"
+    ]
+  },
+  "observation": "2 números de WhatsApp distintos; sin chat central detectado"
+}

@@ -1,0 +1,22 @@
+{
+  "account": "Grupo Lider",
+  "fetched_at": "2026-12-27T21:41:38+00:00",
+  "sources": [
+    {
+      "url": "https://grupolider.com.br/concessionarias",
+      "sha256": "76780f0e46683f251fc18c5decf29086e94d883abb246527146ed030e2eedf20"
+    }
+  ],
+  "result": {
+    "whatsapp_links": 0,
+    "whatsapp_distinct": 0,
+    "whatsapp_repeated": 0,
+    "whatsapp_top": [],
+    "landlines_distinct": 1,
+    "chat_widgets": [],
+    "site_platform": [
+      "DealerSpace"
+    ]
+  },
+  "observation": "Sin links de WhatsApp en la página; sin chat central detectado"
+}
