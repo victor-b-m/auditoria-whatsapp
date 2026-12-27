@@ -1,14 +1,15 @@
 {
   "account": "Grupo Saga",
-  "fetched_at": "2026-12-27T21:44:44+00:00",
+  "fetched_at": "2026-12-27T21:47:12+00:00",
   "sources": [
     {
       "url": "https://www.gruposaga.com.br/lojas",
       "title": "Marcas e concessionárias do Grupo Saga",
-      "html_bytes": 3849706,
-      "sha256": "cdf98b407033866e40622fc3f4287a90cc8af50ef7eace937ebdb5f2d9c3adaa"
+      "html_bytes": 3849735,
+      "sha256": "4fb88f3b55b78389e9fd7917e29ffa516e44e8edc657856b2e9a1581dfe12818"
     }
   ],
+  "failed": [],
   "result": {
     "whatsapp_links": 96,
     "whatsapp_distinct": 48,

@@ -1,22 +1,23 @@
 {
   "account": "Grupo Viamar",
-  "fetched_at": "2026-12-27T21:44:44+00:00",
+  "fetched_at": "2026-12-27T21:47:12+00:00",
   "sources": [
     {
       "url": "https://www.grupoviamar.com.br/unidades",
       "title": "Viamar - Portal de Grupo",
-      "html_bytes": 134352,
-      "sha256": "5048aec6644bb7d70a0a9c04bc6bd778deeb31d7cbfc95a7aba103acfd050d84"
+      "html_bytes": 133033,
+      "sha256": "63edbd0dcb4fbea479925c3e50631c52732cd22c6925de1e65ba7222f5d69847"
     }
   ],
+  "failed": [],
   "result": {
-    "whatsapp_links": 2,
+    "whatsapp_links": 1,
     "whatsapp_distinct": 1,
-    "whatsapp_repeated": 1,
+    "whatsapp_repeated": 0,
     "whatsapp_top": [
       {
         "number": "+55 11 ****-0350",
-        "links": 2
+        "links": 1
       }
     ],
     "landlines_distinct": 0,
